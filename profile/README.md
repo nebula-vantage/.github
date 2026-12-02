@@ -25,7 +25,7 @@ with Core ML, or on a desktop with Python.
 | Repository | What's in it |
 | --- | --- |
 | **[vantage](https://github.com/nebula-vantage/vantage)** | The product: the SwiftUI iPhone app and its VantageKit package, the Python tracking pipeline and local web app, detector training and evaluation, the Core ML tooling, and the TestFlight rollout dashboard. |
-| **[website](https://github.com/nebula-vantage/website)** | The landing page at [vantage-landing.fly.dev](https://vantage-landing.fly.dev), a static site served by Caddy on Fly.io. |
+| **[website](https://github.com/nebula-vantage/website)** | The landing page at [vantage-landing.fly.dev](https://vantage-landing.fly.dev): a static site served by Caddy on Fly.io, deployed from `main` once its HTML, browser and accessibility checks pass. |
 | **[marketing](https://github.com/nebula-vantage/marketing)** | Launch content: social posts and carousels, the 3D reel and explainer, and printable posters. |
 | **[.github](https://github.com/nebula-vantage/.github)** | This profile and the default community files every repository inherits. |
 
@@ -33,8 +33,12 @@ with Core ML, or on a desktop with Python.
 
 - **Trunk-based.** Short-lived branches and pull requests into `main`, squash-merged
   with [Conventional Commits](https://www.conventionalcommits.org) titles.
-- **Checked in CI.** Pull requests run lint, the unit and parity test suites, the
-  iOS build with Simulator tests, and container smoke tests for the web services.
+- **Checked before merge.** `main` only takes pull requests that pass the required
+  checks: type checking (mypy, strict TypeScript), lint (Ruff, ESLint, SwiftLint,
+  pre-commit), unit, parity, browser and accessibility tests, the iOS build with
+  warnings as errors, container smoke tests, CodeQL and dependency review.
+- **Secure by default.** Secret scanning with push protection, Dependabot updates,
+  private vulnerability reporting and a weekly OpenSSF Scorecard.
 - **Measured claims.** Accuracy figures name their clip, labels and threshold;
   see the [model card](https://github.com/nebula-vantage/vantage/blob/main/ml/models/pickleball-v1.json).
 - **Security.** Report vulnerabilities privately from the affected repository's
